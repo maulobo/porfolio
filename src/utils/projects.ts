@@ -11,6 +11,57 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "14",
+    title: "Servicio Confluencia",
+    category: ["Industria", "Diseño Web", "Desarrollo Web"],
+    description:
+      "Sitio para una empresa de hormigón, asfalto, áridos y maquinaria pesada de Neuquén: servicios, obras realizadas, novedades y bases operativas en la Patagonia.",
+    imageUrl: "/images/projects/banner-confluencia.webp",
+    hoverImages: [
+      "/images/projects/confluencia/1.webp",
+      "/images/projects/confluencia/2.webp",
+      "/images/projects/confluencia/3.webp",
+      "/images/projects/confluencia/4.webp",
+      "/images/projects/confluencia/5.webp",
+    ],
+    link: "/work/servicio-confluencia",
+    externalUrl: "https://servicioconfluencia.com.ar/",
+  },
+  {
+    id: "13",
+    title: "G&G Servicios",
+    category: ["Industria", "Diseño Web", "Desarrollo Web"],
+    description:
+      "Sitio para una empresa de alquiler y mantenimiento de flota liviana para Oil & Gas en Vaca Muerta: intro animada, catálogo de flota por categoría, taller y certificaciones.",
+    imageUrl: "/images/projects/banner-gyg.webp",
+    hoverImages: [
+      "/images/projects/gyg/1.webp",
+      "/images/projects/gyg/2.webp",
+      "/images/projects/gyg/3.webp",
+      "/images/projects/gyg/4.webp",
+      "/images/projects/gyg/5.webp",
+    ],
+    link: "/work/gyg-servicios",
+    externalUrl: "https://www.gygservicios.com.ar/",
+  },
+  {
+    id: "12",
+    title: "Tres G Ambiental",
+    category: ["Industria", "Diseño Web", "Desarrollo Web"],
+    description:
+      "Sitio para una empresa de transporte y gestión de residuos especiales y alquiler de contenedores en Neuquén y Río Negro, con recorridos separados para industria y particulares.",
+    imageUrl: "/images/projects/banner-tresg.webp",
+    hoverImages: [
+      "/images/projects/tresg/1.webp",
+      "/images/projects/tresg/2.webp",
+      "/images/projects/tresg/3.webp",
+      "/images/projects/tresg/4.webp",
+      "/images/projects/tresg/5.webp",
+    ],
+    link: "/work/tres-g",
+    externalUrl: "https://www.tresgsrl.com.ar/",
+  },
+  {
     id: "11",
     title: "Terraza Norte",
     category: ["Bienes Raíces", "Diseño Web", "Desarrollo Web"],
@@ -192,6 +243,7 @@ export const projects: Project[] = [
 
 export const categories = [
   "Todos",
+  "Industria",
   "E-commerce Mayorista",
   "Diseño de Interfaz",
   "Desarrollo",
