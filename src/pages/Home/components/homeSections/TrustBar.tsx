@@ -8,13 +8,13 @@ const TrustItem = ({ name, logo }: Client) => {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div className="group flex shrink-0 items-center justify-center px-10 md:px-14">
+    <div className="group flex shrink-0 items-center justify-center px-3 md:px-5">
       {!imgFailed ? (
         <img
           src={logo}
           alt={name}
           onError={() => setImgFailed(true)}
-          className="h-9 w-auto max-w-[140px] object-contain opacity-50 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 md:h-11 md:max-w-[170px]"
+          className="h-10 w-auto max-w-[155px] object-contain opacity-60 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100 md:h-14 md:max-w-[216px]"
         />
       ) : (
         <span className="whitespace-nowrap font-mono text-sm uppercase tracking-[0.2rem] text-white/30 transition-colors duration-300 group-hover:text-white">

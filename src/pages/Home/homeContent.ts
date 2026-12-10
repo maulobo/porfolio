@@ -103,19 +103,23 @@ export const finalCta = {
 };
 
 export const clients = [
-  { name: "SSI", logo: "/assets/clients/ssi.png" },
-  { name: "Telefé", logo: "/assets/clients/telefe.png" },
-  { name: "YPF", logo: "/assets/clients/ypf.png" },
-  { name: "GSG Design", logo: "/assets/clients/gsg.png" },
-  { name: "Aflora", logo: "/assets/clients/afflora.png" },
-  { name: "Petroplastic", logo: "/assets/clients/pet.png" },
-  { name: "Portal Patagonia", logo: "/assets/clients/pp.png" },
-  { name: "Ultra Tech", logo: "/assets/clients/ultratech.png" },
-  { name: "Vitatech", logo: "/assets/clients/vitatech.png" },
-  { name: "HelpWin", logo: "/assets/clients/helpwin.png" },
-  { name: "Minimal", logo: "/assets/clients/minimal.png" },
-  { name: "PubliMark", logo: "/assets/clients/publimark.png" },
-  { name: "Vivra Güemes", logo: "/assets/clients/vivra.png" },
+  { name: "Servicio Confluencia", logo: "/assets/clients/confluencia.webp" },
+  { name: "YPF", logo: "/assets/clients/ypf.webp" },
+  { name: "SSI", logo: "/assets/clients/ssi.webp" },
+  { name: "Terraza Norte", logo: "/assets/clients/terraza-norte.webp" },
+  { name: "Telefe", logo: "/assets/clients/telefe.webp" },
+  { name: "Petroplastic", logo: "/assets/clients/petroplastic.webp" },
+  { name: "Afflora", logo: "/assets/clients/afflora.webp" },
+  { name: "Portal Patagonia", logo: "/assets/clients/portal-patagonia.webp" },
+  { name: "Ultra Tech", logo: "/assets/clients/ultratech.webp" },
+  { name: "G&G Servicios", logo: "/assets/clients/gyg.webp" },
+  { name: "GSG Design", logo: "/assets/clients/gsg.webp" },
+  { name: "Vivra Güemes", logo: "/assets/clients/vivra.webp" },
+  { name: "Tres G Ambiental", logo: "/assets/clients/tresg.webp" },
+  { name: "HelpWin", logo: "/assets/clients/helpwin.webp" },
+  { name: "PubliMark", logo: "/assets/clients/publimark.webp" },
+  { name: "Minimal", logo: "/assets/clients/minimal.webp" },
+  { name: "Vitatech", logo: "/assets/clients/vitatech.webp" },
 ];
 
 export const testimonials = [
