@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { twMerge } from "tailwind-merge";
+import { pressable } from "../motion/pressable";
 import BrutalCard from "../motion/BrutalCard";
 import StampHeading from "../motion/StampHeading";
 import { Link } from "react-router";
@@ -79,7 +81,10 @@ const Team = () => {
         <div className="mt-12 flex justify-start">
           <Link
             to="/studio"
-            className="clickable group inline-flex items-center gap-3 border-2 border-black bg-[#d7ff4f] px-6 py-4 font-semibold text-black shadow-[6px_6px_0_#111111] transition hover:-translate-y-1 hover:shadow-[10px_10px_0_#111111]"
+            className={twMerge(
+              pressable,
+              "border-black bg-[#d7ff4f] font-sans text-base font-semibold normal-case tracking-normal text-black shadow-[6px_6px_0_#111111] hover:bg-white",
+            )}
           >
             Conocer el estudio
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

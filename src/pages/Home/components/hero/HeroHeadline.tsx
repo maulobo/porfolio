@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -25,9 +25,10 @@ type BlockProps = {
   pointerX: MotionValue<number>;
   pointerY: MotionValue<number>;
   reduceMotion: boolean;
+  canDrag: boolean;
 };
 
-const Block = ({ word, index, pointerX, pointerY, reduceMotion }: BlockProps) => {
+const Block = ({ word, index, pointerX, pointerY, reduceMotion, canDrag }: BlockProps) => {
   const ref = useRef<HTMLSpanElement>(null);
   const pushX = useMotionValue(0);
   const pushY = useMotionValue(0);
@@ -68,7 +69,7 @@ const Block = ({ word, index, pointerX, pointerY, reduceMotion }: BlockProps) =>
   return (
     <motion.span ref={ref} style={{ x, y }} className="inline-block">
       <motion.span
-        drag={!reduceMotion}
+        drag={canDrag}
         dragSnapToOrigin
         dragElastic={0.5}
         dragTransition={{ bounceStiffness: 380, bounceDamping: 14 }}
@@ -85,7 +86,9 @@ const Block = ({ word, index, pointerX, pointerY, reduceMotion }: BlockProps) =>
         }}
         whileHover={reduceMotion ? undefined : { rotate: 0, scale: 1.02 }}
         whileDrag={{ scale: 1.05, rotate: tilt * 2, boxShadow: "12px 12px 0px #ff2bf9", zIndex: 20 }}
-        className="relative inline-block cursor-grab select-none bg-[#f3f0e8] px-[0.18em] pb-[0.06em] pt-[0.02em] text-[#111111] active:cursor-grabbing"
+        className={`relative inline-block select-none bg-[#f3f0e8] px-[0.18em] pb-[0.06em] pt-[0.02em] text-[#111111] ${
+          canDrag ? "cursor-grab active:cursor-grabbing" : ""
+        }`}
       >
         {word}
       </motion.span>
@@ -97,6 +100,9 @@ const HeroHeadline = () => {
   const reduceMotion = useReducedMotion() ?? false;
   const pointerX = useMotionValue(-9999);
   const pointerY = useMotionValue(-9999);
+  // Dragging only makes sense with a mouse; on touch it would steal the scroll.
+  const [finePointer] = useState(() => window.matchMedia("(pointer: fine)").matches);
+  const canDrag = finePointer && !reduceMotion;
 
   useEffect(() => {
     if (reduceMotion) return;
@@ -124,6 +130,7 @@ const HeroHeadline = () => {
                 pointerX={pointerX}
                 pointerY={pointerY}
                 reduceMotion={reduceMotion}
+                canDrag={canDrag}
               />
             );
           })}

@@ -1,4 +1,6 @@
 import { Megaphone } from "lucide-react";
+import { twMerge } from "tailwind-merge";
+import { pressable } from "../motion/pressable";
 import StampHeading from "../motion/StampHeading";
 
 const ContactSection = () => {
@@ -19,7 +21,10 @@ const ContactSection = () => {
             </p>
             <a
               href="mailto:contacto@smartcloudstudio.com"
-              className="clickable mt-8 inline-flex items-center gap-3 border-2 border-black bg-[#d7ff4f] px-6 py-4 font-semibold text-black shadow-[6px_6px_0_#111111] transition hover:-translate-y-1"
+              className={twMerge(
+                pressable,
+                "mt-8 border-black bg-[#d7ff4f] font-sans text-base font-semibold normal-case tracking-normal text-black shadow-[6px_6px_0_#111111] hover:bg-white",
+              )}
             >
               Contanos tu proyecto
               <Megaphone className="h-4 w-4" />
