@@ -1,4 +1,5 @@
 import { Blocks, Clapperboard, Code2, Search } from "lucide-react";
+import StampHeading from "../motion/StampHeading";
 
 const capabilities = [
   {
@@ -35,10 +36,10 @@ const CapabilitiesSection = () => {
   return (
     <section className="bg-[#f3f0e8] px-5 py-24 md:px-12 md:py-32">
       <div className="mb-12 flex flex-col gap-6 border-b-4 border-black pb-10 md:mb-16 md:flex-row md:items-end md:justify-between">
-        <h2 className="flex max-w-2xl flex-col text-4xl font-semibold leading-tight md:text-6xl">
+        <StampHeading barColor="#ff2bf9" className="flex max-w-2xl flex-col text-4xl font-semibold leading-tight md:text-6xl">
           <span>Cuatro áreas.</span>
           <span>Una dirección común.</span>
-        </h2>
+        </StampHeading>
         <p className="max-w-md text-lg leading-relaxed text-black/62">
           Podemos resolver una necesidad puntual o integrar varias disciplinas en un mismo proyecto. En ambos
           casos trabajamos con el mismo criterio: claridad, consistencia y buena ejecución.

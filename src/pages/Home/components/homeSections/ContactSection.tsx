@@ -1,4 +1,5 @@
 import { Megaphone } from "lucide-react";
+import StampHeading from "../motion/StampHeading";
 
 const ContactSection = () => {
   return (
@@ -6,9 +7,9 @@ const ContactSection = () => {
       <div className="border-2 border-black bg-white p-6 shadow-[12px_12px_0_#111111] md:p-10">
         <div className="grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:items-end">
           <div>
-            <h2 className="max-w-5xl text-5xl font-black leading-[0.92] md:text-7xl">
+            <StampHeading barColor="#ff2bf9" className="max-w-5xl text-5xl font-black leading-[0.92] md:text-7xl">
               Conversemos sobre lo que necesitás construir
-            </h2>
+            </StampHeading>
           </div>
           <div>
             <p className="text-xl leading-relaxed text-black/66">

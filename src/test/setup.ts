@@ -22,3 +22,15 @@ Object.defineProperty(window, "matchMedia", {
     dispatchEvent: vi.fn(),
   })),
 });
+
+// jsdom has no IntersectionObserver; framer-motion's whileInView needs one.
+// This stub never reports an intersection, so in-view animations stay at
+// their initial state in tests.
+class IntersectionObserverStub {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+  takeRecords = vi.fn(() => []);
+}
+Object.defineProperty(window, "IntersectionObserver", { writable: true, value: IntersectionObserverStub });
+Object.defineProperty(globalThis, "IntersectionObserver", { writable: true, value: IntersectionObserverStub });

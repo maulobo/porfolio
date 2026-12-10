@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import StampHeading from "../motion/StampHeading";
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
 
@@ -28,16 +29,10 @@ const Team = () => {
     <section className="bg-white px-5 py-24 text-black md:px-12 md:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col gap-6 border-b-4 border-black pb-10 md:mb-16 md:flex-row md:items-end md:justify-between">
-          <motion.h2
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="flex max-w-3xl flex-col text-4xl font-semibold leading-tight md:text-6xl"
-          >
+          <StampHeading barColor="#ff2bf9" className="flex max-w-3xl flex-col text-4xl font-semibold leading-tight md:text-6xl">
             <span>Un equipo presente</span>
             <span>en cada etapa.</span>
-          </motion.h2>
+          </StampHeading>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}

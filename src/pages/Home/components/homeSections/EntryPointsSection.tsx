@@ -1,4 +1,5 @@
 import { ArrowRight, Blocks, Clapperboard, Code2, Search } from "lucide-react";
+import StampHeading from "../motion/StampHeading";
 
 const entryCards = [
   {
@@ -44,9 +45,9 @@ const EntryPointsSection = () => {
     <section className="bg-white px-5 py-24 md:px-12 md:py-32">
       <div className="mb-12 max-w-5xl">
        
-        <h2 className="mt-4 text-5xl font-black leading-[0.9] tracking-normal md:text-7xl">
+        <StampHeading barColor="#ff2bf9" className="mt-4 text-5xl font-black leading-[0.9] tracking-normal md:text-7xl">
           Podemos iniciar por lo que hoy necesitás resolver
-        </h2>
+        </StampHeading>
         <p className="mt-6 max-w-2xl text-xl leading-relaxed text-black/62">
           No necesitás llegar con todo definido. En la primera meet ordenamos el contexto, detectamos
           prioridades y proponemos un punto de partida.

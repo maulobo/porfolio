@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import StampHeading from "../motion/StampHeading";
 
 const statements = [
   {
@@ -18,15 +19,9 @@ const ManifestoSection = () => {
     <section className="bg-[#d7ff4f] px-5 py-24 text-black md:px-12 md:py-32">
       <div className="mx-auto max-w-7xl">
         <div className="mb-12 flex flex-col gap-6 border-b-4 border-black pb-10 md:mb-16 md:flex-row md:items-end md:justify-between">
-          <motion.h2
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl font-black uppercase leading-[0.88] tracking-tight md:text-8xl"
-          >
+          <StampHeading barColor="#111111" className="text-5xl font-black uppercase leading-[0.88] tracking-tight md:text-8xl">
             Manifiesto
-          </motion.h2>
+          </StampHeading>
         
         </div>
 
