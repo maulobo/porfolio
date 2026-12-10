@@ -3,6 +3,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
 import { easing } from "maath";
 import * as THREE from "three";
+import { cardPose, FLY_TIME } from "./cardPose";
 
 export type StackCard = { title: string; image: string; link: string };
 
@@ -10,19 +11,6 @@ const W = 4.3;
 const H = W * 0.75;
 const BORDER = 0.07;
 const SHADOW = 0.2;
-const DEPTH_STEP = 0.34;
-const FLY_TIME = 0.7;
-
-// Fixed, slightly irregular fan so the pile looks dropped, not aligned.
-const scatter = [
-  { x: 0, y: 0, r: -0.03 },
-  { x: 0.22, y: 0.16, r: 0.06 },
-  { x: -0.2, y: 0.3, r: -0.08 },
-  { x: 0.3, y: 0.44, r: 0.1 },
-  { x: -0.12, y: 0.58, r: -0.05 },
-  { x: 0.16, y: 0.72, r: 0.07 },
-];
-
 type CardProps = {
   texture: THREE.Texture;
   slot: number;
@@ -34,32 +22,23 @@ type CardProps = {
 const Card = ({ texture, slot, flyStart, enterDelay, reduceMotion }: CardProps) => {
   const ref = useRef<THREE.Group>(null);
   const born = useRef<number | null>(null);
+  const target = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((state, delta) => {
     const g = ref.current;
     if (!g) return;
     const t = state.clock.elapsedTime;
     if (born.current === null) born.current = t;
-    const s = scatter[slot % scatter.length];
-    const target = new THREE.Vector3(s.x, s.y - 0.36, -slot * DEPTH_STEP);
-    let rot = s.r;
+    const flyProgress = flyStart === null ? null : Math.min(1, (t - flyStart) / FLY_TIME);
+    const pose = cardPose(slot, flyProgress, reduceMotion);
+    target.set(pose.x, pose.y, pose.z);
+    const rot = pose.rot;
 
     // Entrance: each card drops into the pile.
     const since = t - born.current - enterDelay;
     if (!reduceMotion && since < 0) {
       g.position.set(target.x, target.y + 7, target.z);
       return;
-    }
-
-    // Shuffle: the card that went to the back swings out to the side first.
-    if (flyStart !== null) {
-      const p = Math.min(1, (t - flyStart) / FLY_TIME);
-      if (p < 1) {
-        const arc = Math.sin(p * Math.PI);
-        target.x += arc * 2.9;
-        target.y += arc * 0.7;
-        rot += arc * 0.5;
-      }
     }
 
     if (reduceMotion) {
@@ -125,8 +104,6 @@ const Pile = ({ cards, order, flying, setFlyingClock, reduceMotion, onShuffle }:
         e.stopPropagation();
         onShuffle();
       }}
-      onPointerOver={() => (document.body.style.cursor = "pointer")}
-      onPointerOut={() => (document.body.style.cursor = "")}
     >
       {cards.map((card, i) => (
         <Card

@@ -8,6 +8,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { shadowFor, tiltFromPointer, type HardShadow } from "./hardShadow";
+import { focusOutline } from "./pressable";
 
 type BrutalCardProps = {
   as?: "article" | "a";
@@ -80,7 +81,7 @@ const BrutalCard = ({
   };
 
   return as === "a" ? (
-    <motion.a href={href} {...shared}>
+    <motion.a href={href} {...shared} className={className ? `${className} ${focusOutline}` : focusOutline}>
       {children}
     </motion.a>
   ) : (

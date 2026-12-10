@@ -22,10 +22,13 @@ const heroTags = [
   "Video y motion",
 ];
 
+const WIDE = "(min-width: 1024px)";
+
 const useWideScreen = () => {
-  const [wide, setWide] = useState(false);
+  // Read on the first render, so desktop never paints the mobile pile.
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia(WIDE);
     const sync = () => setWide(mq.matches);
     sync();
     mq.addEventListener("change", sync);

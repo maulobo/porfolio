@@ -33,6 +33,16 @@ describe("BrutalCard", () => {
     expect(link).toHaveAttribute("id", "servicios-web");
   });
 
+  it("gives link cards the site's pink focus outline", () => {
+    render(
+      <BrutalCard as="a" href="/servicios/web" shadow={shadow} className="p-6">
+        Web
+      </BrutalCard>,
+    );
+    const classes = screen.getByRole("link", { name: "Web" }).className.split(" ");
+    expect(classes).toEqual(expect.arrayContaining(["p-6", "focus-visible:outline-2", "focus-visible:outline-brand-pink"]));
+  });
+
   it("renders as an article by default", () => {
     render(<BrutalCard shadow={shadow}>Card</BrutalCard>);
     expect(screen.getByRole("article")).toHaveTextContent("Card");

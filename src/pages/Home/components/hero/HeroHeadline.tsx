@@ -86,9 +86,7 @@ const Block = ({ word, index, pointerX, pointerY, reduceMotion, canDrag }: Block
         }}
         whileHover={reduceMotion ? undefined : { rotate: 0, scale: 1.02 }}
         whileDrag={{ scale: 1.05, rotate: tilt * 2, boxShadow: "12px 12px 0px #ff2bf9", zIndex: 20 }}
-        className={`relative inline-block select-none bg-[#f3f0e8] px-[0.18em] pb-[0.06em] pt-[0.02em] text-[#111111] ${
-          canDrag ? "cursor-grab active:cursor-grabbing" : ""
-        }`}
+        className="relative inline-block select-none bg-[#f3f0e8] px-[0.18em] pb-[0.06em] pt-[0.02em] text-[#111111]"
       >
         {word}
       </motion.span>
