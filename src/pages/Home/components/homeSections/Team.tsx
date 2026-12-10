@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import BrutalCard from "../motion/BrutalCard";
 import StampHeading from "../motion/StampHeading";
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
@@ -48,17 +49,11 @@ const Team = () => {
 
         <div className="grid gap-5 md:grid-cols-3">
           {team.map((member, index) => (
-            <motion.article
+            <BrutalCard
               key={member.name}
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: 0.55,
-                delay: index * 0.12,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="group flex flex-col border-2 border-black bg-white shadow-[10px_10px_0_#111111] transition hover:-translate-y-1 hover:shadow-[14px_14px_0_#111111]"
+              index={index}
+              shadow={{ x: 10, y: 10, color: "#111111" }}
+              className="group flex flex-col border-2 border-black bg-white"
             >
               <div className="relative aspect-square overflow-hidden border-b-2 border-black">
                 <img
@@ -77,7 +72,7 @@ const Team = () => {
                   {member.role}
                 </span>
               </div>
-            </motion.article>
+            </BrutalCard>
           ))}
         </div>
 

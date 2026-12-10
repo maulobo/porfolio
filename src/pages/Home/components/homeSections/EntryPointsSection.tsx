@@ -1,4 +1,5 @@
 import { ArrowRight, Blocks, Clapperboard, Code2, Search } from "lucide-react";
+import BrutalCard from "../motion/BrutalCard";
 import StampHeading from "../motion/StampHeading";
 
 const entryCards = [
@@ -55,14 +56,18 @@ const EntryPointsSection = () => {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        {entryCards.map((card) => {
+        {entryCards.map((card, index) => {
           const Icon = card.icon;
 
           return (
-            <a
+            <BrutalCard
+              as="a"
               key={card.title}
               href={card.path}
-              className={`clickable group min-h-80 border-2 border-black p-6 shadow-[10px_10px_0_#111111] transition hover:-translate-y-1 hover:shadow-[14px_14px_0_#111111] ${card.color} ${
+              index={index}
+              tilt
+              shadow={{ x: 10, y: 10, color: "#111111" }}
+              className={`clickable group min-h-80 border-2 border-black p-6 ${card.color} ${
                 card.white ? "text-white" : "text-black"
               }`}
             >
@@ -89,7 +94,7 @@ const EntryPointsSection = () => {
               >
                 {card.action}
               </span>
-            </a>
+            </BrutalCard>
           );
         })}
       </div>

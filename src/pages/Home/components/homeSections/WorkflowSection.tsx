@@ -1,4 +1,5 @@
 import { BarChart3, Bot, Gauge, Sparkles } from "lucide-react";
+import BrutalCard from "../motion/BrutalCard";
 import StampHeading from "../motion/StampHeading";
 
 const workflow = [
@@ -49,13 +50,16 @@ const WorkflowSection = () => {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {workflow.map((step, index) => {
           return (
-            <article
+            <BrutalCard
               key={step.title}
-              className={`relative min-h-62 overflow-hidden border-2 border-black p-6 shadow-[10px_10px_0_#ffffff] ${cardColors[index]}`}
+              index={index}
+              hoverLift={false}
+              shadow={{ x: 10, y: 10, color: "#ffffff" }}
+              className={`relative min-h-62 overflow-hidden border-2 border-black p-6 ${cardColors[index]}`}
             >
               <h3 className="mt-8 text-2xl font-semibold">{step.title}</h3>
               <p className="mt-4 leading-relaxed text-black/68">{step.copy}</p>
-            </article>
+            </BrutalCard>
           );
         })}
       </div>

@@ -34,3 +34,17 @@ class IntersectionObserverStub {
 }
 Object.defineProperty(window, "IntersectionObserver", { writable: true, value: IntersectionObserverStub });
 Object.defineProperty(globalThis, "IntersectionObserver", { writable: true, value: IntersectionObserverStub });
+
+// jsdom has no PointerEvent, so fireEvent.pointerMove drops pointerType.
+if (typeof window.PointerEvent === "undefined") {
+  class PointerEventPolyfill extends MouseEvent {
+    pointerType: string;
+    pointerId: number;
+    constructor(type: string, init: PointerEventInit = {}) {
+      super(type, init);
+      this.pointerType = init.pointerType ?? "";
+      this.pointerId = init.pointerId ?? 0;
+    }
+  }
+  Object.defineProperty(window, "PointerEvent", { writable: true, value: PointerEventPolyfill });
+}

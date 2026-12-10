@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import BrutalCard from "../motion/BrutalCard";
 import StampHeading from "../motion/StampHeading";
 
 const statements = [
@@ -27,23 +27,17 @@ const ManifestoSection = () => {
 
         <div className="grid gap-5 md:grid-cols-2">
           {statements.map((statement, index) => (
-            <motion.article
+            <BrutalCard
               key={statement.num}
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{
-                duration: 0.55,
-                delay: index * 0.12,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className={`flex flex-col border-2 border-black p-6 shadow-[10px_10px_0_#111111] transition hover:-translate-y-1 hover:shadow-[14px_14px_0_#111111] md:p-10 ${statement.color}`}
+              index={index}
+              shadow={{ x: 10, y: 10, color: "#111111" }}
+              className={`flex flex-col border-2 border-black p-6 md:p-10 ${statement.color}`}
             >
             
               <p className="mt-8 text-xl font-medium leading-relaxed md:text-2xl">
                 {statement.copy}
               </p>
-            </motion.article>
+            </BrutalCard>
           ))}
         </div>
       </div>

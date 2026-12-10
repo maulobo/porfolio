@@ -1,4 +1,5 @@
 import { Blocks, Clapperboard, Code2, Search } from "lucide-react";
+import BrutalCard from "../motion/BrutalCard";
 import StampHeading from "../motion/StampHeading";
 
 const capabilities = [
@@ -47,14 +48,17 @@ const CapabilitiesSection = () => {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        {capabilities.map((capability) => {
+        {capabilities.map((capability, index) => {
           const Icon = capability.icon;
 
           return (
-            <article
+            <BrutalCard
               key={capability.title}
               id={capability.id}
-              className="group flex flex-col border-2 border-black bg-white p-6 shadow-[8px_8px_0_#111111] transition hover:-translate-y-1 hover:shadow-[12px_12px_0_#111111] md:p-8"
+              index={index}
+              tilt
+              shadow={{ x: 8, y: 8, color: "#111111" }}
+              className="group flex flex-col border-2 border-black bg-white p-6 md:p-8"
             >
               <div className="flex items-center gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-black bg-[#f3f0e8]">
@@ -77,7 +81,7 @@ const CapabilitiesSection = () => {
                   </span>
                 ))}
               </div>
-            </article>
+            </BrutalCard>
           );
         })}
       </div>
