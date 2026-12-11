@@ -1,4 +1,6 @@
 import { Blocks, Clapperboard, Code2, Search } from "lucide-react";
+import BrutalCard from "../motion/BrutalCard";
+import StampHeading from "../motion/StampHeading";
 
 const capabilities = [
   {
@@ -35,10 +37,10 @@ const CapabilitiesSection = () => {
   return (
     <section className="bg-[#f3f0e8] px-5 py-24 md:px-12 md:py-32">
       <div className="mb-12 flex flex-col gap-6 border-b-4 border-black pb-10 md:mb-16 md:flex-row md:items-end md:justify-between">
-        <h2 className="flex max-w-2xl flex-col text-4xl font-semibold leading-tight md:text-6xl">
+        <StampHeading barColor="#ff2bf9" className="flex max-w-2xl flex-col text-4xl font-semibold leading-tight md:text-6xl">
           <span>Cuatro áreas.</span>
           <span>Una dirección común.</span>
-        </h2>
+        </StampHeading>
         <p className="max-w-md text-lg leading-relaxed text-black/62">
           Podemos resolver una necesidad puntual o integrar varias disciplinas en un mismo proyecto. En ambos
           casos trabajamos con el mismo criterio: claridad, consistencia y buena ejecución.
@@ -46,14 +48,17 @@ const CapabilitiesSection = () => {
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        {capabilities.map((capability) => {
+        {capabilities.map((capability, index) => {
           const Icon = capability.icon;
 
           return (
-            <article
+            <BrutalCard
               key={capability.title}
               id={capability.id}
-              className="group flex flex-col border-2 border-black bg-white p-6 shadow-[8px_8px_0_#111111] transition hover:-translate-y-1 hover:shadow-[12px_12px_0_#111111] md:p-8"
+              index={index}
+              tilt
+              shadow={{ x: 8, y: 8, color: "#111111" }}
+              className="group flex flex-col border-2 border-black bg-white p-6 md:p-8"
             >
               <div className="flex items-center gap-4">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center border-2 border-black bg-[#f3f0e8]">
@@ -76,7 +81,7 @@ const CapabilitiesSection = () => {
                   </span>
                 ))}
               </div>
-            </article>
+            </BrutalCard>
           );
         })}
       </div>

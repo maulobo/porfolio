@@ -1,4 +1,5 @@
 import { useState } from "react";
+import StampHeading from "../motion/StampHeading";
 import { AnimatePresence, motion } from "framer-motion";
 import * as simpleIcons from "simple-icons";
 import {
@@ -205,15 +206,9 @@ const TechStack = () => {
         <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
            
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mt-3 max-w-2xl text-4xl font-semibold leading-tight md:text-6xl"
-            >
+            <StampHeading barColor="#ff2bf9" className="mt-3 max-w-2xl text-4xl font-semibold leading-tight md:text-6xl">
               La herramienta correcta para cada proyecto
-            </motion.h2>
+            </StampHeading>
           </div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}

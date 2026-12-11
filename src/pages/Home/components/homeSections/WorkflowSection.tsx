@@ -1,4 +1,6 @@
 import { BarChart3, Bot, Gauge, Sparkles } from "lucide-react";
+import BrutalCard from "../motion/BrutalCard";
+import StampHeading from "../motion/StampHeading";
 
 const workflow = [
   {
@@ -35,9 +37,9 @@ const WorkflowSection = () => {
     <section className="bg-[#111111] px-5 py-24 text-white md:px-12 md:py-32">
       <div className="mb-14 flex flex-col justify-between gap-6 border-b-4 border-white pb-10 md:flex-row md:items-end">
         <div>
-          <h2 className="max-w-4xl text-4xl flex flex-col font-semibold leading-tight md:text-6xl">
+          <StampHeading barColor="#d7ff4f" className="max-w-4xl text-4xl flex flex-col font-semibold leading-tight md:text-6xl">
             <span>De una necesidad o dolor</span><span>a una solución concreta.</span> 
-          </h2>
+          </StampHeading>
         </div>
         <p className="max-w-md text-lg leading-relaxed text-white/58">
           Trabajamos con etapas claras, responsables definidos y entregables con seguimiento. Así, cada decisión
@@ -48,13 +50,16 @@ const WorkflowSection = () => {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {workflow.map((step, index) => {
           return (
-            <article
+            <BrutalCard
               key={step.title}
-              className={`relative min-h-62 overflow-hidden border-2 border-black p-6 shadow-[10px_10px_0_#ffffff] ${cardColors[index]}`}
+              index={index}
+              hoverLift={false}
+              shadow={{ x: 10, y: 10, color: "#ffffff" }}
+              className={`relative min-h-62 overflow-hidden border-2 border-black p-6 ${cardColors[index]}`}
             >
               <h3 className="mt-8 text-2xl font-semibold">{step.title}</h3>
               <p className="mt-4 leading-relaxed text-black/68">{step.copy}</p>
-            </article>
+            </BrutalCard>
           );
         })}
       </div>
